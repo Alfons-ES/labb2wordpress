@@ -49,8 +49,7 @@ bucketlist-php/
 2. Skapa databasen genom att köra SQL-filen:
    - Öppna phpMyAdmin
    - Kör innehållet i `sql/create_database.sql`
-3. Uppdatera databasuppgifter i `classes/Database.php` om det behövs (användarnamn/lösenord).
-4. Starta Apache + MySQL och gå till `http://localhost/bucketlist-php/`
+3. Starta Apache + MySQL och gå till `http://localhost/bucketlist-php/`
 
 ## ER-diagram (förenklat)
 
@@ -81,12 +80,3 @@ created_at    TIMESTAMP
 │ + getConnection()│      └──────────────────┘
 └─────────────────┘
 ```
-
-## Publicerad lösning
-
-Länk till live-version: *[lägg till din länk här när du publicerat]*
-
-## Författare
-
-[Ditt namn]
-Skoluppgift – [Kursnamn]
