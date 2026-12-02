@@ -19,23 +19,27 @@ if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
     }
 }
 
+// Visa success-meddelande efter redirect
+if (isset($_GET['success'])) {
+    $message = "Ny sak har lagts till i din bucketlist!";
+}
+
 // Hantera tillägg via formulär
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $description = trim($_POST['description'] ?? '');
     $priority = (int) ($_POST['priority'] ?? 3);
 
-    // Enkel validering – inga tomma värden
+    // validering inga tomma värden
     if ($name === '' || $description === '') {
         $error = "Namn och beskrivning får inte vara tomma.";
     } elseif ($priority < 1 || $priority > 5) {
         $error = "Prioritet måste vara mellan 1 och 5.";
     } else {
         if ($bucket->create($name, $description, $priority)) {
-            $message = "Ny sak har lagts till i din bucketlist!";
-            // Rensa formuläret efter lyckad sparning (genom att inte fylla i värden)
-            $name = $description = '';
-            $priority = 3;
+            // Redirect efter lyckad sparning (förhindrar dubbelklick och resubmit)
+            header("Location: bucketlist.php?success=1");
+            exit;
         } else {
             $error = "Något gick fel när saken skulle sparas.";
         }
@@ -89,9 +93,18 @@ require_once 'includes/header.php';
             </select>
         </div>
 
-        <button type="submit" class="btn">Lägg till</button>
+        <button type="submit" class="btn" id="submitBtn">Lägg till</button>
     </form>
 </section>
+
+<script>
+// Förhindrar dubbelklick på knappen
+document.querySelector('form').addEventListener('submit', function() {
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sparar...';
+});
+</script>
 
 <section class="card">
     <h2>Mina saker (<?php echo count($items); ?> st)</h2>
